@@ -9,7 +9,7 @@ export function GET() {
       <svg width="88" height="88" viewBox="0 0 96 96"><rect width="96" height="96" rx="20" fill={brand.colors.ink}/><path d="M28 24v48h14c32 0 32-48 0-48H28Z" fill="none" stroke={brand.colors.paper} strokeWidth="7"/><path d="M47 48h31" stroke="#7195FF" strokeWidth="7"/></svg>
       <div style={{ display: 'flex', flexDirection: 'column' }}><span style={{ fontSize: 55, fontWeight: 700, letterSpacing: -2 }}>dobrov.</span><span style={{ fontSize: 17, letterSpacing: 8 }}>ACADEMY</span></div>
     </div>
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}><span style={{ fontSize: 78, letterSpacing: -3 }}>Ciencia con evidencia.</span><span style={{ color: brand.colors.muted, fontSize: 27 }}>Science with evidence. · ES / EN</span></div>
-    <div style={{ display: 'flex', borderTop: `2px solid ${brand.colors.blue}`, paddingTop: 24, color: brand.colors.blue, fontSize: 20 }}>Fuentes. Contexto. Perspectiva.</div>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}><span style={{ fontSize: 64, letterSpacing: -3 }}>Ciencia y tecnología.</span><span style={{ color: brand.colors.muted, fontSize: 27 }}>Understand. Learn. Apply.</span></div>
+    <div style={{ display: 'flex', borderTop: `2px solid ${brand.colors.blue}`, paddingTop: 24, color: brand.colors.blue, fontSize: 20 }}>Ciencia con fuentes. Tecnología con criterio.</div>
   </div>, size);
 }
