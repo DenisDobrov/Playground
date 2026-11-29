@@ -13,3 +13,43 @@ input,select,button{font:inherit}a,button,input,summary{touch-action:manipulatio
 
 .topic-art{display:block;width:100%;height:auto;aspect-ratio:1200/630}.publication-secondary .publication-card-image{align-self:start}.publication-card-image{background:#152b46}.tab-count{display:inline-block;min-width:24px;text-align:center;border-radius:12px;background:#e2e8fb;color:#172b46;margin-left:6px;padding:1px 6px}.publication-card h2{overflow-wrap:anywhere}
 .news-video{margin:36px 0;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:16px/1.7 Arial,sans-serif}.publication-article-body .news-video h2{margin:0 0 16px;font-size:28px}.news-video iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;background:var(--ink)}.publication-article-body .news-video-link{display:inline-block;min-height:44px;padding:12px 18px;margin-top:18px;border:1px solid var(--accent);font-weight:700}.publication-article-body .news-video p{margin-bottom:16px}.publication-article-body .news-video .news-video-disclosure{font-size:13px;color:var(--muted);margin-bottom:0}
+/* Compact editorial cards: text first, small decorative artwork on the right. */
+.publication-card.publication-card-compact{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:20px;align-items:start}
+.publication-card-compact.publication-featured{grid-template-columns:minmax(0,1fr) 120px;gap:28px}
+.publication-card-compact .publication-card-body{padding:0;min-width:0}
+.publication-card-compact .publication-card-image{display:block;width:100%;align-self:start;border-radius:6px;overflow:hidden;margin-top:3px}
+.publication-card-compact .topic-art{width:100%;height:auto;aspect-ratio:1200/850;object-fit:cover}
+.publication-card-compact .topic-art text{display:none}
+.publication-card-compact h2{font-size:27px}
+.publication-featured.publication-card-compact h2{font-size:clamp(30px,2.7vw,40px)}
+.publication-secondary .publication-card-compact{grid-template-columns:minmax(0,1fr) 64px;gap:16px}
+.publication-secondary .publication-card-compact h2{font-size:24px}
+.publication-results{grid-template-columns:repeat(2,minmax(0,1fr))}
+.publication-results .publication-card-compact{padding:24px 0;border-bottom:1px solid var(--line)}
+.publication-nav{flex-wrap:wrap}
+.learning-directions{display:grid;grid-template-columns:1fr 1fr;margin:12px 0 40px;scroll-margin-top:24px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.learning-directions>div{padding:30px 32px;min-width:0}
+.learning-directions .eyebrow{margin-bottom:16px;font-size:10px;letter-spacing:1.5px}
+.learning-directions h2{font-size:32px;line-height:1.15;margin-bottom:16px;text-wrap:balance}
+.learning-directions p,.learning-directions li{font-size:14px;line-height:1.65}
+.learning-directions ul{padding-left:18px;margin:16px 0}
+.learning-ai{background:var(--ink);color:var(--paper)}
+.learning-ai .eyebrow{color:#a9bdff}
+.learning-ai a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.learning-education{background:var(--light)}
+.learning-education .eyebrow{color:var(--accent)}
+.learning-directions .learning-status{font-size:12px;color:var(--muted);margin-bottom:0}
+@media(max-width:767px){
+ .publication-card.publication-card-compact,.publication-card-compact.publication-featured,.publication-secondary .publication-card-compact{grid-template-columns:minmax(0,1fr) 60px;gap:16px}
+ .publication-card-compact h2,.publication-secondary .publication-card-compact h2,.publication-results .publication-card-compact h2{font-size:24px}
+ .publication-featured.publication-card-compact h2{font-size:30px}
+ .publication-secondary,.publication-results{grid-template-columns:1fr}
+ .learning-directions{grid-template-columns:1fr;margin:8px 0 32px}
+ .learning-directions>div{padding:24px}
+ .learning-directions h2{font-size:29px}
+}
+@media(max-width:380px){
+ .publication-card.publication-card-compact,.publication-card-compact.publication-featured,.publication-secondary .publication-card-compact{grid-template-columns:minmax(0,1fr) 48px;gap:12px}
+ .publication-card-compact h2,.publication-secondary .publication-card-compact h2,.publication-results .publication-card-compact h2{font-size:22px}
+ .publication-featured.publication-card-compact h2{font-size:28px}
+}

@@ -1,3 +1,4 @@
+import {brandCopy} from '../../lib/brand';
 import type { Metadata } from 'next';
 import { SiteShell } from '../../components/site-shell';
 import { brand } from '../../lib/brand';
@@ -8,7 +9,7 @@ import '../publication.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://dobrov.org'),
-  title: { default: `${brand.name} · Ciencia con evidencia`, template: `%s · ${brand.name}` },
+  title: { default: `${brand.name} · ${brandCopy.es.title}`, template: `%s · ${brand.name}` },
   description: brand.descriptionEs,
   applicationName: brand.name,
   openGraph: { title: brand.name, description: brand.descriptionEs, siteName: brand.name, locale: 'es_ES', type: 'website' },
