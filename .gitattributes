@@ -1,0 +1,2 @@
+# Versioned publication assets retain their owner-approved byte hashes.
+apps/web/public/publications/a-quiet-galaxy/v1/** -text
