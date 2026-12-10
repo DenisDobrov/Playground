@@ -7,6 +7,7 @@ import {digestPath,methodPath,newsPath,newsReleases,type NewsRelease} from '../l
 import {TopicIllustration} from './topic-illustration';
 import {topics,topicOf,publicListingPath,topicPath,orderedNews,filterNews,pageNumber,queryText,hasTopic,type NewsTopic} from '../lib/news-presentation';
 import {PublicPageAnalytics} from './public-page-analytics';
+import type {ReactNode} from 'react';
 export function NewsDate({release}:{release:NewsRelease}){const value=release.first_published_at??release.published_at;return <time dateTime={value}>{new Date(value).toLocaleDateString(languageLocale[release.language],{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}</time>;}
 export function PublicNewsCard({release,featured=false}:{release:NewsRelease;featured?:boolean}){
   const a=release.content.article,language=release.language,topic=topicOf(a,release.slug);
@@ -25,7 +26,7 @@ export async function NewsHome({language}:{language:Language}){
     {!rows.length&&<LearningDirections language={language} hasAiStories={false}/>}
   </main>;
 }
-export async function NewsListing({language,kind,topic,searchParams}:{language:Language;kind:'news'|'analysis'|'topics'|'search'|'archive';topic?:string;searchParams?:{q?:string;page?:string;range?:string}}){
+export async function NewsListing({language,kind,topic,searchParams,feature}:{language:Language;kind:'news'|'analysis'|'topics'|'search'|'archive';topic?:string;searchParams?:{q?:string;page?:string;range?:string};feature?:ReactNode}){
   const all=orderedNews(await newsReleases(),language),en=language==='en';
   if(topic&&(!Object.hasOwn(topics,topic)||!all.some(r=>hasTopic(r,topic))))notFound();
   const title=topic?topics[topic as NewsTopic][language]:({news:brandCopy[language].news,analysis:tr(language,"Análisis","Analysis","Аналитика","分析"),topics:tr(language,"Explorar por tema","Explore by topic","По темам","按主题浏览"),search:tr(language,"Buscar","Search","Поиск","搜索"),archive:tr(language,"Ediciones semanales","Weekly editions","Недельные выпуски","每周精选")}[kind]);
@@ -33,6 +34,7 @@ export async function NewsListing({language,kind,topic,searchParams}:{language:L
   const rows=filterNews(all,{query,topic,type:kind==='analysis'?'analysis':undefined,window:range}),pages=Math.max(1,Math.ceil(rows.length/12)),page=Math.min(pageNumber(searchParams?.page),pages);
   const href=(n:number,r:string|undefined)=>base+'?'+new URLSearchParams({...query?{q:query}:{},...r?{range:r}:{},page:String(n)}).toString();
   return <main id="main-content" className="publication-home"><TopicStrip rows={all} language={language}/><div className="publication-intro"><p className="eyebrow">DOBROV ACADEMY</p><h1>{title}</h1></div>
+    {!query&&!range&&pageNumber(searchParams?.page)===1&&feature}
     {kind==='topics'&&!topic?<div className="topic-index">{Object.entries(topics).filter(([t])=>all.some(r=>hasTopic(r,t))).map(([t,label])=><Link key={t} href={topicPath(language,t as NewsTopic)}><h2>{label[language]}</h2><span>{all.filter(r=>hasTopic(r,t)).length} {tr(language,"noticias","stories","статей","篇报道")} →</span></Link>)}</div>:kind==='archive'?(<>{[...new Set(all.map(r=>r.content.period).filter(p=>!p.startsWith('standalone:')))].sort().reverse().map(period=><article className="archive-card" key={period}><h2><Link href={digestPath(language,period.slice(0,10))}>{period.replace('/',' — ')}</Link></h2><p>{all.filter(r=>r.content.period===period).length} {tr(language,'noticias','stories','статей','篇报道')}</p></article>)}{!all.some(r=>!r.content.period.startsWith('standalone:'))&&<p>{tr(language,'Todavía no hay ediciones semanales publicadas.','No weekly editions have been released yet.','Недельных выпусков на этом языке пока нет.','本语言尚无已发布的周报。')}</p>}</>):<>
     <form className="publication-search" action={base} role="search"><label htmlFor="news-query">{tr(language,"Buscar noticias publicadas","Search published stories","Поиск по опубликованным статьям","搜索已发布的报道")}</label><div><input id="news-query" name="q" type="search" defaultValue={query} maxLength={200}/><button>{tr(language,"Buscar","Search","Поиск","搜索")}</button></div></form>
     <nav className="listing-tabs" aria-label={tr(language,"Periodo de publicación","Publication period","Период публикации","发布时间范围")}>{[[undefined,tr(language,"Últimas","Latest","Последнее","最新")],['week',tr(language,"Semana","Week","Неделя","一周")],['month',tr(language,"Mes","Month","Месяц","一个月")]].map(([r,label])=><Link key={label} href={href(1,r)} aria-current={range===r?'page':undefined}>{label}</Link>)}</nav>
