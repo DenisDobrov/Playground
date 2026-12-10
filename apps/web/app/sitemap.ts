@@ -7,7 +7,8 @@ export const dynamic='force-dynamic';
 
 export default async function sitemap():Promise<MetadataRoute.Sitemap> {
   const rows=await newsReleases();
-  if(!rows.length)return [];
+  const perspectives:MetadataRoute.Sitemap=[{url:newsOrigin+'/en/analysis/a-quiet-galaxy',lastModified:'2026-12-10'}];
+  if(!rows.length)return perspectives;
 
   const alternatives=(paths:Partial<Record<Language,string>>)=>{
     const result:Record<string,string>=Object.fromEntries(Object.entries(paths).map(([language,path])=>[language,newsOrigin+path]));
@@ -31,6 +32,7 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap> {
   const starts=[...new Set(weeklyRows.map(row=>row.content.period.slice(0,10)))].sort();
 
   return [
+    ...perspectives,
     ...articles,
     ...localizedPages(rows,homePath),
     ...localizedPages(rows,methodPath),

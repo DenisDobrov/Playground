@@ -23,6 +23,8 @@ export const hasTopic=(r:NewsRelease,topic:string)=>topicOf(r.content.article,r.
 export const publicListingPath=(lang:Language,kind:'news'|'analysis'|'topics'|'search'|'archive')=>lang==='es'?({news:'/noticias',analysis:'/analisis',topics:'/temas',search:'/buscar',archive:'/archivo'}[kind]):`${homePath(lang)}/${kind}`;
 export const topicPath=(lang:Language,topic:NewsTopic)=>`${publicListingPath(lang,'topics')}/${topic}`;
 export function translatedPath(path:string,language:Language):string {
+  // This owner-approved perspective currently has only an English edition.
+  if(path==='/en/analysis/a-quiet-galaxy')return language==='en'?path:publicListingPath(language,'analysis');
   if(languages.some(l=>homePath(l)===path))return homePath(language);
   const kinds=['news','analysis','topics','search','archive'] as const;
   for(const from of languages){

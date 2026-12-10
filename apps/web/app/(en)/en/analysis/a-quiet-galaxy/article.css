@@ -1,0 +1,9 @@
+.quiet-galaxy{max-width:900px;margin:36px auto;padding:40px 56px;color:#20282b;background:#fff;font:18px/1.7 Georgia,serif;overflow-wrap:break-word}
+.quiet-galaxy nav{display:flex;flex-wrap:wrap;gap:12px 24px;padding-bottom:22px;margin-bottom:28px;border-bottom:1px solid #ddd;font:15px/1.5 system-ui,sans-serif}
+.quiet-galaxy h1{font-size:36px;line-height:1.2}.quiet-galaxy h2{font-size:26px;margin-top:1.6em}.quiet-galaxy h3{font-size:22px}
+.quiet-galaxy h1,.quiet-galaxy h2,.quiet-galaxy h3{font-family:Georgia,serif;color:#132b32}.quiet-galaxy a{color:#136b83;text-decoration:underline}.quiet-galaxy p{margin:.8em 0}
+.quiet-galaxy .meta,.quiet-galaxy .caption{font-size:15px;color:#52616a}.quiet-galaxy .equation{text-align:center;overflow-x:auto;padding:12px 0}.quiet-galaxy .equation img{max-width:100%;max-height:95px}
+.quiet-galaxy figure{margin:24px 0}.quiet-galaxy figure img{width:100%;height:auto}.quiet-galaxy .references{font-size:15px;overflow-wrap:anywhere}.quiet-galaxy .references li{margin:12px 0}
+.quiet-galaxy-disclosure{border-top:1px solid #ddd;margin-top:36px;padding-top:8px;font:15px/1.6 system-ui,sans-serif}
+@media(max-width:700px){.quiet-galaxy{margin:0;padding:26px 20px}.quiet-galaxy h1{font-size:29px}}
+@media print{.quiet-galaxy{margin:0;max-width:none;padding:0}.quiet-galaxy nav{display:none}}

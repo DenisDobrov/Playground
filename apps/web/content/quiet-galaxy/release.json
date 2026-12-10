@@ -1,0 +1,61 @@
+{
+  "article": "A Quiet Galaxy",
+  "version": "1.0",
+  "language": "en",
+  "ownerAuthorizedOn": "2026-12-10",
+  "authorization": "Owner confirmed the reviewed publication kit and explicitly requested the video in all channels and A Quiet Galaxy on dobrov.org.",
+  "sourceHtmlSha256": "5f987fa1fe9ad7fe794ee472023270e350b09aa6968d8cf545efd1eb767d5488",
+  "renderedBodySha256": "e9d60cd30c486a1b02d702897d99942d16abb110ced69dd8834e9db314e31f15",
+  "assets": [
+    {
+      "file": "figures/equations/eq-01.svg",
+      "sha256": "8cc533073951a68abbea6a7c3cadc855713300c34a8834497451d91c6e83dc4c"
+    },
+    {
+      "file": "figures/equations/eq-02.svg",
+      "sha256": "4d1f47081d4c108858e183bd3c9efd9401b306971be1726bae6650d0bb8e907f"
+    },
+    {
+      "file": "figures/equations/eq-03.svg",
+      "sha256": "734ba480ac15a637dbb68ddf3f665f4c407c4997d7dc21b99f2f3effb48e0d95"
+    },
+    {
+      "file": "figures/figure1-population-degeneracy.png",
+      "sha256": "09985905393d6142d3f46d305297be5617e1a9ba6c87069b0ff067ae9606dcb2"
+    },
+    {
+      "file": "figures/equations/eq-04.svg",
+      "sha256": "5dd9b308fa60ed4799dcfbb39d347a95629a7194f7260a74bf26a864295cc3de"
+    },
+    {
+      "file": "figures/equations/eq-05.svg",
+      "sha256": "3b273176d718f00a6136623d123dbecc42fa23e2aec059d8c935a7fb3c43127c"
+    },
+    {
+      "file": "figures/equations/eq-06.svg",
+      "sha256": "67e4670d510e0b0e2f919f4dcee412bc5683ce5afe987ad823f663e1d4732abc"
+    },
+    {
+      "file": "figures/equations/eq-07.svg",
+      "sha256": "2f64eb4420d409ccfa59546b1c3dc71115e6dba7a00911c33b81161b5ae40fbe"
+    },
+    {
+      "file": "figures/figure2-negative-searches.png",
+      "sha256": "5991a4ed273806dc96b2adf9d58ba9a5a74de5cf46c8172eb89bfbe942c8a1d9"
+    },
+    {
+      "file": "A-Quiet-Galaxy-Dobrov-Academy.pdf",
+      "sha256": "1b2194224919a2c4719386f55ff99f280705721280bd9516e2553c28bef40ffa"
+    },
+    {
+      "file": "A-Quiet-Galaxy-Dobrov-Academy.docx",
+      "sha256": "79dd31887ffb47d81923eacac94c5ea2136404418b4c463a31a5296be9ee11a1"
+    },
+    {
+      "file": "calculations.json",
+      "sha256": "0299b0d9817ce5af7a20b75b5f51301e5a1de5e555f91d19f5f765baab02074c"
+    }
+  ],
+  "externalPeerReview": false,
+  "newObservationalData": false
+}
