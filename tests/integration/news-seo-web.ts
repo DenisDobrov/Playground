@@ -45,7 +45,14 @@ try{
   assert.equal((await fetch(origin+'/noticias/unpublished-fixture')).status,404);
   const sitemap=await(await fetch(origin+'/sitemap.xml')).text();
   for(const path of ['/es','/en','/politica','/en/method','/semana/2026-11-01','/en/week/2026-11-01'])assert.ok(sitemap.includes(`<loc>https://dobrov.org${path}</loc>`));
-  assert.equal((sitemap.match(/<loc>/g)||[]).length,20);assert.ok(!sitemap.includes('/editorial'));assert.ok(!sitemap.includes('/buscar'));assert.ok(!sitemap.includes('/search'));
+  assert.equal((sitemap.match(/<loc>/g)||[]).length,21);assert.ok(!sitemap.includes('/editorial'));assert.ok(!sitemap.includes('/buscar'));assert.ok(!sitemap.includes('/search'));
+  const perspectivePath='/en/analysis/a-quiet-galaxy';
+  assert.ok(sitemap.includes(`<loc>https://dobrov.org${perspectivePath}</loc>`));
+  for(const prefix of ['/analisis','/ru/analysis','/zh/analysis'])assert.ok(!sitemap.includes(`${prefix}/a-quiet-galaxy`),'Do not invent unpublished translations');
+  const perspective=await fetch(origin+perspectivePath),perspectiveHtml=await perspective.text();
+  assert.equal(perspective.status,200);assert.ok(perspectiveHtml.includes('A Quiet Galaxy'));assert.ok(perspectiveHtml.includes('No external')||perspectiveHtml.includes('does not claim external peer review'));
+  assert.ok(perspectiveHtml.includes('href="https://dobrov.org'+perspectivePath+'"'));
+  assert.equal((perspectiveHtml.match(/<article>([\s\S]*?)<\/article>/)?.[1].match(/<img /g)||[]).length,9);
   const home=await(await fetch(origin+'/')).text(),digest=await(await fetch(origin+'/semana/2026-11-01')).text();
   assert.notEqual(home.match(/<h1>(.*?)<\/h1>/s)?.[1],digest.match(/<h1>(.*?)<\/h1>/s)?.[1]);
   assert.ok(home.includes(analysis.slug));assert.ok(!digest.includes(analysis.slug),'Standalone must not rewrite the weekly archive');
