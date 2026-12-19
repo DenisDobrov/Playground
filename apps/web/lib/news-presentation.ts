@@ -5,7 +5,7 @@ export type NewsTopic=typeof newsTopics[number];
 import {languages,homePath,type Language} from './news-languages';
 export type {Language} from './news-languages';
 export const topics:Record<NewsTopic,Record<Language,string>>={ai:{en:'AI',es:'IA',ru:'ИИ','zh-Hans':'人工智能'},'physics-space':{en:'Physics & space',es:'Física y espacio',ru:'Физика и космос','zh-Hans':'物理与太空'},quantum:{en:'Quantum',es:'Cuántica',ru:'Квантовые технологии','zh-Hans':'量子科技'},'origins-life':{en:'Origins of life',es:'Origen de la vida',ru:'Происхождение жизни','zh-Hans':'生命起源'},brain:{en:'Brain',es:'Cerebro',ru:'Мозг','zh-Hans':'脑科学'},longevity:{en:'Longevity',es:'Longevidad',ru:'Долголетие','zh-Hans':'长寿研究'},'energy-technology':{en:'Energy & technology',es:'Energía y tecnología',ru:'Энергия и технологии','zh-Hans':'能源与技术'}};
-export function topicOf(article:NewsPackage['en'],slug=''):NewsTopic {
+export function topicOf(article:Pick<NewsPackage['en'],'topic'|'title'>,slug=''):NewsTopic {
   if(article.topic)return article.topic;
   const text=foldText(slug+' '+article.title);
   if(/longevity|senescen|rapamycin|rapamicina|survival/.test(text))return 'longevity';
