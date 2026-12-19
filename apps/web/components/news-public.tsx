@@ -1,7 +1,7 @@
 import {selectText as tr,homePath,languageLocale,type Language} from '../lib/news-languages';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
-import {digestPath,methodPath,newsPath,newsReleases,newsArticleJsonLd,serializeJsonLd,resolveNewsRelease,publishedNewsMedia} from '../lib/news';
+import {digestPath,methodPath,newsPath,newsReleases,newsArticleJsonLd,serializeJsonLd,articleData,publishedNewsMedia} from '../lib/news';
 import {PublicPageAnalytics} from './public-page-analytics';
 import {NewsBody} from './news-body';
 import {NewsVideo} from './news-video';
@@ -13,8 +13,7 @@ import {ArticleLanguages} from './article-languages';
 import {NewsTimeline} from './news-timeline';
 
 export async function NewsArticle({language:requested,slug}:{language:Language;slug:string}) {
-  const releases=await newsReleases();
-  const release=resolveNewsRelease(releases,requested,slug);
+  const {releases,release}=await articleData(requested,slug);
   if (!release) notFound();
   const media=await publishedNewsMedia(release.story_id);
   const language=release.language,all=orderedNews(releases,language);
@@ -40,7 +39,7 @@ export async function NewsArticle({language:requested,slug}:{language:Language;s
   </main>;
 }
 export async function NewsDigest({language,home=false,start='2026-11-01'}:{language:Language;home?:boolean;start?:string}) {
- const rows=(await newsReleases()).filter(r=>r.language===language&&(home||r.content.period.startsWith(start+'/'))).sort((a,b)=>a.content.section-b.content.section);
+ const rows=(await newsReleases(language)).filter(r=>r.language===language&&(home||r.content.period.startsWith(start+'/'))).sort((a,b)=>a.content.section-b.content.section);
  if(!rows.length&&!home)notFound();
  const period=rows[0]?.content.period??start;
  return <main id="main-content" className="news-reading"><p className="eyebrow">DOBROV ACADEMY · {period}</p><h1>{brandCopy[language].digest}</h1>

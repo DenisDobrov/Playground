@@ -1,6 +1,6 @@
 'use server';
 import {z} from 'zod';
-import {revalidatePath} from 'next/cache';
+import {revalidatePath,updateTag} from 'next/cache';
 import {redirect} from 'next/navigation';
 import {requireMember} from '../../../../lib/editorial-auth';
 import {normalizeYouTubeUrl} from '../../../../lib/youtube-links';
@@ -12,7 +12,8 @@ export async function decideNews(form:FormData) {
   const v=parsed.data;
   const {error}=await client.rpc('news_decide',{p_package:v.package,p_expected_version:v.version,p_request:v.request,p_decision:v.decision,p_comment:v.comment,p_video:v.video,p_science:v.science});
   if(error)redirect('/editorial/news?notice='+(error.code==='40001'?'conflict':'failed'));
-  revalidatePath('/','layout');
+  updateTag('public-news-index');
+  revalidatePath('/editorial/news');
   redirect('/editorial/news?notice=saved');
 }
 
@@ -30,6 +31,7 @@ export async function saveNewsYouTube(form:FormData){
  try{video=normalizeYouTubeUrl(v.action==='remove'?'':v.url);}catch{redirect(back+'&notice=media_invalid');}
  const {error}=await client.rpc('news_set_youtube',{p_story:v.story,p_expected_version:v.version,p_request:v.request,p_youtube_id:video?.id??null,p_language:video&&v.language?v.language:null});
  if(error)redirect(back+'&notice='+(error.code==='40001'?'media_conflict':'failed'));
- revalidatePath('/','layout');
+ updateTag('public-news-media');
+ revalidatePath('/editorial/news');
  redirect(back+'&notice=media_saved#story-'+v.story);
 }

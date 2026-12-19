@@ -3,14 +3,14 @@ import {notFound} from 'next/navigation';
 import {NewsHome,NewsListing} from '../../../../components/news-listing';
 import {NewsArticle,NewsDigest} from '../../../../components/news-public';
 import {NewsMethod} from '../../../../components/news-method';
-import {newsReleases,articleMetadata,newsMetadata,resolveNewsRelease} from '../../../../lib/news';
+import {newsDirectory,articleMetadata,newsMetadata,articleData} from '../../../../lib/news';
 import {homePath,selectText as t,type Language} from '../../../../lib/news-languages';
 export const dynamic='force-dynamic';
 type Props={params:Promise<{locale:string;path?:string[]}>;searchParams:Promise<{q?:string;page?:string;range?:string}>};
 function language(locale:string):Language{if(locale==='ru')return 'ru';if(locale==='zh')return 'zh-Hans';notFound();}
 export async function generateMetadata({params,searchParams}:Props){
- const {locale,path=[]}=await params,l=language(locale),rows=await newsReleases(),query=await searchParams;
- if(path[0]==='news'&&path.length===2){const r=resolveNewsRelease(rows,l,path[1]);return r?{...articleMetadata(r),...(r.language!==l||r.slug!==path[1])?{robots:{index:false,follow:true}}:{}}:{robots:{index:false}};}
+ const {locale,path=[]}=await params,l=language(locale),rows=await newsDirectory(),query=await searchParams;
+ if(path[0]==='news'&&path.length===2){const {release:r}=await articleData(l,path[1]);return r?{...articleMetadata(r),...(r.language!==l||r.slug!==path[1])?{robots:{index:false,follow:true}}:{}}:{robots:{index:false}};}
  const titles={news:brandCopy[l].news,analysis:t(l,'Análisis','Analysis','Аналитика','分析'),topics:t(l,'Temas','Topics','Темы','主题'),search:t(l,'Buscar','Search','Поиск','搜索'),archive:t(l,'Ediciones semanales','Weekly editions','Недельные выпуски','每周精选'),week:brandCopy[l].digest,method:t(l,'Fuentes y método','Sources and method','Источники и метод','来源与方法')};
  const title=titles[path[0] as keyof typeof titles]??brandCopy[l].title;
  const meta=newsMetadata(l,title,brandCopy[l].description,{[l]:homePath(l)+(path.length?'/'+path.join('/'):'')});

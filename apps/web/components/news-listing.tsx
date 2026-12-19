@@ -18,7 +18,7 @@ export function PublicNewsCard({release,featured=false}:{release:NewsRelease;fea
 }
 export function TopicStrip({rows,language}:{rows:NewsRelease[];language:Language}){const present=Object.keys(topics).filter(t=>rows.some(r=>hasTopic(r,t)));return <nav className="topic-strip" aria-label={tr(language,"Temas de ciencia y tecnología","Science and technology topics","Наука и технологии","科学与技术主题")}>{present.map(t=><Link key={t} href={topicPath(language,t as NewsTopic)}>{topics[t as NewsTopic][language]}</Link>)}</nav>;}
 export async function NewsHome({language}:{language:Language}){
-  const rows=orderedNews(await newsReleases(),language),en=language==='en';
+  const rows=orderedNews(await newsReleases(language),language),en=language==='en';
   return <main id="main-content" className="publication-home"><TopicStrip rows={rows} language={language}/><div className="publication-intro"><p className="eyebrow">DOBROV ACADEMY</p><h1>{brandCopy[language].heading}</h1><p>{brandCopy[language].description}</p></div>
     {!!rows.length&&<PublicPageAnalytics path={homePath(language)}/>}
     {!rows.length?<p>{tr(language,"Estamos preparando la primera publicación.","The first release is being prepared.","Публикации на этом языке готовятся.","本语言版本正在准备中。")}</p>:<><section className="publication-feature-grid" aria-label={tr(language,"Últimas noticias","Latest stories","Последние статьи","最新报道")}><PublicNewsCard release={rows[0]} featured/><div className="publication-secondary">{rows.slice(1,3).map(r=><PublicNewsCard key={r.id} release={r}/>)}</div></section>
@@ -27,7 +27,7 @@ export async function NewsHome({language}:{language:Language}){
   </main>;
 }
 export async function NewsListing({language,kind,topic,searchParams,feature}:{language:Language;kind:'news'|'analysis'|'topics'|'search'|'archive';topic?:string;searchParams?:{q?:string;page?:string;range?:string};feature?:ReactNode}){
-  const all=orderedNews(await newsReleases(),language),en=language==='en';
+  const all=orderedNews(await newsReleases(language),language),en=language==='en';
   if(topic&&(!Object.hasOwn(topics,topic)||!all.some(r=>hasTopic(r,topic))))notFound();
   const title=topic?topics[topic as NewsTopic][language]:({news:brandCopy[language].news,analysis:tr(language,"Análisis","Analysis","Аналитика","分析"),topics:tr(language,"Explorar por tema","Explore by topic","По темам","按主题浏览"),search:tr(language,"Buscar","Search","Поиск","搜索"),archive:tr(language,"Ediciones semanales","Weekly editions","Недельные выпуски","每周精选")}[kind]);
   const base=topic?topicPath(language,topic as NewsTopic):publicListingPath(language,kind),query=queryText(searchParams?.q),range=['week','month'].includes(searchParams?.range??'')?searchParams!.range:undefined;
